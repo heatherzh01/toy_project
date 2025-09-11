@@ -1,0 +1,2 @@
+[console_scripts]
+sexed-api = server:app

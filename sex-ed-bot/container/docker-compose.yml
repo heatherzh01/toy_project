@@ -1,0 +1,29 @@
+version: '3.8'
+services:
+  api:
+    build:
+      context: ..
+      dockerfile: container/Containerfile
+    environment:
+      - APP_ENV=prod
+      - CHROMA_DIR=/data/chroma
+      - LLAMA_MODEL_PATH=/models/llama-3.2-1b.gguf
+      - EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+      - JWT_SECRET=compose_jwt_secret
+      - SECRET_KEY=compose_secret_key________________________________
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../models:/models
+      - ../data:/data
+      - ../sex-ed-bot:/app
+    depends_on:
+      - chroma
+  chroma:
+    image: chromadb/chroma:latest
+    environment:
+      - IS_PERSISTENT=TRUE
+    volumes:
+      - ../.chroma:/chroma/chroma
+    ports:
+      - "8001:8000"

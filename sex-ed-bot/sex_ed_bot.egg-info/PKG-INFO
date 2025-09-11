@@ -1,0 +1,78 @@
+Metadata-Version: 2.4
+Name: sex-ed-bot
+Version: 0.1.0
+Summary: Offline-first, LGBTQ+ friendly Sex Education Bot (MVP)
+Author-email: SexEd Team <dev@example.com>
+License-Expression: MIT
+Keywords: fastapi,rag,llama.cpp,langgraph,chromadb,security
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: fastapi>=0.111.0
+Requires-Dist: uvicorn[standard]>=0.30.0
+Requires-Dist: pydantic>=2.8.0
+Requires-Dist: langgraph>=0.2.3
+Requires-Dist: chromadb>=0.5.0
+Requires-Dist: numpy>=1.26.0
+Requires-Dist: rank-bm25>=0.2.2
+Requires-Dist: sentence-transformers>=3.0.0
+Requires-Dist: argon2-cffi>=23.1.0
+Requires-Dist: PyJWT[crypto]>=2.9.0
+Requires-Dist: cryptography>=42.0.0
+Requires-Dist: python-dotenv>=1.0.1
+Requires-Dist: typing-extensions>=4.12.0
+Requires-Dist: structlog>=24.1.0
+Requires-Dist: httpx>=0.27.0
+Requires-Dist: python-multipart>=0.0.9
+Requires-Dist: pyotp>=2.9.0
+Requires-Dist: pypdf>=4.2.0
+Provides-Extra: llama
+Requires-Dist: llama-cpp-python>=0.2.90; extra == "llama"
+Provides-Extra: embeddings
+Requires-Dist: FlagEmbedding==1.2.10; extra == "embeddings"
+
+# Sex Education Bot (Offline-first, LGBTQ+ friendly)
+
+MVP that runs fully offline with open-source models.
+
+## Quickstart
+
+1. Install Python 3.11+
+2. Create env:
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -e .[llama,embeddings]
+```
+3. Prepare models:
+- Put GGUF models in `./models` (e.g., `models/llama-3.2-1b.gguf`)
+- Embeddings run via `sentence-transformers` locally
+
+4. Start Chroma and API (Docker):
+```bash
+docker compose -f container/docker-compose.yml up --build
+```
+Or locally:
+```bash
+uvicorn server:app --host 0.0.0.0 --port 8000 --reload
+```
+
+## Ingest
+```bash
+bash scripts/ingest_example.sh
+```
+
+## Chat
+POST `/chat` with JSON:
+```json
+{"session_id":"s1","user_msg":"What is consent?","offline_first":true}
+```
+
+Response includes `answer`, `citations`, `safety_flags`, `model_info`.
+
+## Privacy & Safety
+- No medical diagnosis. Offline-first. Local encrypted storage.
+- Safety routing for minors and crisis indicators.
+
+## Roadmap
+- Switch to pgvector/Postgres
+- Add WebAuthn/Passkeys
+- Dashboard for evaluations

@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sex-ed-bot"
+version = "0.1.0"
+description = "Offline-first, LGBTQ+ friendly Sex Education Bot (MVP)"
+authors = [{ name = "SexEd Team", email = "dev@example.com" }]
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+keywords = ["fastapi", "rag", "llama.cpp", "langgraph", "chromadb", "security"]
+
+
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn[standard]>=0.30.0",
+  "pydantic>=2.8.0",
+  "langgraph>=0.2.3",
+  "chromadb>=0.5.0",
+  "numpy>=1.26.0",
+  "rank-bm25>=0.2.2",
+  "sentence-transformers>=3.0.0",
+  "argon2-cffi>=23.1.0",
+  "PyJWT[crypto]>=2.9.0",
+  "cryptography>=42.0.0",
+  "python-dotenv>=1.0.1",
+  "typing-extensions>=4.12.0",
+  "structlog>=24.1.0",
+  "httpx>=0.27.0",
+  "python-multipart>=0.0.9",
+  "pyotp>=2.9.0",
+  "pypdf>=4.2.0",
+]
+
+[project.optional-dependencies]
+llama = ["llama-cpp-python>=0.2.90"]
+embeddings = ["FlagEmbedding==1.2.10"]
+
+[tool.setuptools]
+packages = ["app", "models", "container"]
+
+[project.scripts]
+sexed-api = "server:app"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+warn_unreachable = true
+no_implicit_reexport = true
+check_untyped_defs = true
+explicit_package_bases = true
+
+[tool.ruff]
+line-length = 100
+fix = true
+show-fixes = true
+select = ["E", "F", "I", "UP", "B", "N", "RUF", "S"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+pythonpath = ["."]
